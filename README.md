@@ -74,6 +74,20 @@ Trabajo en todo el ciclo de vida del software, desde la idea hasta producción.
 ![Git][git]
 ![WordPress][wordpress]
 
+<p align="center">
+<img src="metrics/languages.svg" width="380" align="top" alt="Lenguajes más usados" />
+<img src="metrics/recent-langs.svg" width="380" align="top" alt="Lenguajes en commits recientes" />
+</p>
+
+---
+
+**Estadísticas**
+
+<p align="center">
+<img src="metrics/habits.svg" width="380" align="top" alt="Commits por hora y por día de la semana" />
+<img src="metrics/isocalendar.svg" width="380" align="top" alt="Calendario de contribuciones 3D" />
+</p>
+
 <!-- SOCIAL LINKS -->
 [linkedin-url]: https://www.linkedin.com/in/bperezg
 [website-url]: https://bassdevv.github.io
