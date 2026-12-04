@@ -1,7 +1,7 @@
 # Bastián Pérez Gallardo · @bassdevv
 
 <!-- Descripción -->
-<table>
+<table border="0">
   <tr>
     <td align="center" valign="middle">
       <picture>
