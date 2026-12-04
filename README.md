@@ -81,7 +81,7 @@ Trabajo en todo el ciclo de vida del software, desde la idea hasta producción.
 
 ---
 
-**Estadísticas**
+## Estadísticas
 
 <p align="center">
 <img src="metrics/habits.svg" width="380" align="top" alt="Commits por hora y por día de la semana" />
