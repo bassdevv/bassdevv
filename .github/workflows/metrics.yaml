@@ -12,6 +12,7 @@ permissions:
 jobs:
   metrics:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
 
@@ -43,12 +44,17 @@ jobs:
           plugin_languages: yes
           plugin_languages_details: percentage
           plugin_languages_limit: 0
+          plugin_languages_ignored: >-
+            JSON, YAML, TOML, INI, Markdown, MDX,
+            reStructuredText, Text, XML, CSV,
+            Makefile, CMake, Prisma
 
       - name: Traducir al español
         run: |
           for f in isocalendar languages; do
             src="/metrics_renders/metrics.$f.svg"
             [ -f "$src" ] || continue
+
             sed -E \
               -e 's/Contributions calendar/Calendario de contribuciones/' \
               -e 's/Commits streaks/Rachas de commits/' \
@@ -62,13 +68,21 @@ jobs:
               "$src" > "metrics/$f.svg"
           done
 
-          # Quitar el encabezado "N lenguajes" y su espacio.
-          perl -0pi -e 's#<h2 class="field">.*?</h2>##s; s/height="(\d+)"/"height=\"".($1-30)."\""/e' metrics/languages.svg
+          # Quitar el encabezado y el espacio sobrante.
+          if [ -f metrics/languages.svg ]; then
+            perl -0pi -e \
+              's#<h2 class="field">.*?</h2>##s; s/height="(\d+)"/"height=\"".($1-30)."\""/e' \
+              metrics/languages.svg
+          fi
 
       - name: Guardar gráficos
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           git add metrics
-          git diff --cached --quiet || git commit -m "chore: actualizar gráficos de métricas"
+
+          git diff --cached --quiet || \
+            git commit -m "chore: actualizar gráficos de métricas"
+
           git push
