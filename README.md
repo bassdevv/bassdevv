@@ -1,16 +1,34 @@
-## Hi there 👋
+# Bastián Pérez Gallardo · @bassdevv
 
-<!--
-**bassdevv/bassdevv** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+<!-- Descripción -->
+<table>
+  <tr>
+    <td align="center" valign="middle">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide/graduation-cap.svg?color=%238b949e">
+        <img src="https://api.iconify.design/lucide/graduation-cap.svg?color=%236e7781" width="20" height="20" />
+      </picture>
+    </td>
+    <td valign="middle">Ingeniero en Computación e Informática</td>
+  </tr>
+  <tr>
+    <td align="center" valign="middle">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide/code.svg?color=%238b949e">
+        <img src="https://api.iconify.design/lucide/code.svg?color=%236e7781" width="20" height="20" />
+      </picture>
+    </td>
+    <td valign="middle">Desarrollador de software</td>
+  </tr>
+  <tr>
+    <td align="center" valign="middle">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide/map-pin.svg?color=%238b949e">
+        <img src="https://api.iconify.design/lucide/map-pin.svg?color=%236e7781" width="20" height="20" />
+      </picture>
+    </td>
+    <td valign="middle">Santiago, Chile</td>
+  </tr>
+</table>
 
-Here are some ideas to get you started:
-
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+Trabajo en todo el ciclo de vida del software, desde la idea hasta producción.
