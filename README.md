@@ -75,17 +75,22 @@ Trabajo en todo el ciclo de vida del software, desde la idea hasta producción.
 ![WordPress][wordpress]
 
 <p align="center">
-<img src="metrics/languages.svg" width="380" align="top" alt="Lenguajes más usados" />
-<img src="metrics/recent-langs.svg" width="380" align="top" alt="Lenguajes en commits recientes" />
+  <img src="metrics/languages.svg" width="380" align="top" alt="Lenguajes más usados" />
+  <img src="metrics/recent-langs.svg" width="380" align="top" alt="Lenguajes en commits recientes" />
 </p>
 
 ---
 
-## Estadísticas
+## Actividad
 
 <p align="center">
-<img src="metrics/habits.svg" width="380" align="top" alt="Commits por hora y por día de la semana" />
-<img src="metrics/isocalendar.svg" width="380" align="top" alt="Calendario de contribuciones 3D" />
+  <img src="metrics/habits.svg" width="380" align="top" alt="Commits por hora y por día de la semana" />
+  <img src="metrics/isocalendar.svg" width="380" align="top" alt="Calendario de contribuciones 3D" />
+</p>
+
+<p align="center">
+  <img src="metrics/issues.svg" width="380" align="top" alt="Issues Histórico" />
+  <img src="metrics/pull-requests.svg" width="380" align="top" alt="Pull Requests Histórico" />
 </p>
 
 <!-- SOCIAL LINKS -->
