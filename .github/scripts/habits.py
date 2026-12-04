@@ -1,4 +1,14 @@
 
+"""
+Genera gráficos SVG en español a partir de la actividad de GitHub.
+
+Gráficos generados:
+- habits.svg: commits por hora y día de la semana.
+- recent-langs.svg: lenguajes en commits recientes.
+- issues.svg: Issues abiertos y cerrados (histórico).
+- pull-requests.svg: PR abiertos, integrados y cerrados (histórico).
+"""
+
 import json
 import os
 import urllib.error
@@ -6,6 +16,9 @@ import urllib.request
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
+
+
+# Configuración
 
 USER = os.environ.get("GH_USER", "bassdevv")
 TOKEN = os.environ["GH_TOKEN"]
@@ -20,24 +33,40 @@ MUTED = "#8b949e"
 BAR = "#40c463"
 FONT = "-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif"
 
-# Extensiones asociadas a cada tecnología.
+
+# Extensiones de archivo reconocidas
+
 EXT = {
-    "js": "JavaScript", "jsx": "JavaScript", "mjs": "JavaScript", "cjs": "JavaScript",
-    "ts": "TypeScript", "tsx": "TypeScript",
+    "js": "JavaScript",
+    "jsx": "JavaScript",
+    "mjs": "JavaScript",
+    "cjs": "JavaScript",
+    "ts": "TypeScript",
+    "tsx": "TypeScript",
     "py": "Python",
     "php": "PHP",
     "dart": "Dart",
-    "html": "HTML", "htm": "HTML",
-    "css": "CSS", "scss": "SCSS", "sass": "SCSS",
+    "html": "HTML",
+    "htm": "HTML",
+    "css": "CSS",
+    "scss": "SCSS",
     "sql": "SQL",
-    "java": "Java", "kt": "Kotlin", "swift": "Swift",
-    "go": "Go", "rs": "Rust", "rb": "Ruby",
-    "cs": "C#", "c": "C", "cpp": "C++", "h": "C",
-    "sh": "Shell", "ps1": "PowerShell",
-    "vue": "Vue", "svelte": "Svelte",
+    "java": "Java",
+    "kt": "Kotlin",
+    "swift": "Swift",
+    "go": "Go",
+    "rs": "Rust",
+    "rb": "Ruby",
+    "cs": "C#",
+    "c": "C",
+    "cpp": "C++",
+    "h": "C",
+    "sh": "Shell",
+    "ps1": "PowerShell",
+    "vue": "Vue",
+    "svelte": "Svelte",
 }
 
-# Colores representativos de cada tecnología.
 COLORS = {
     "JavaScript": "#f1e05a",
     "TypeScript": "#3178c6",
@@ -45,41 +74,42 @@ COLORS = {
     "PHP": "#4F5D95",
     "Dart": "#00B4AB",
     "HTML": "#e34c26",
-    "CSS": "#563d7c",
+    "CSS": "#663399",
     "SCSS": "#c6538c",
     "SQL": "#e38c00",
     "Java": "#b07219",
     "Kotlin": "#A97BFF",
     "Vue": "#41b883",
-    "Svelte": "#ff3e00",
     "Shell": "#89e051",
+    "Blade": "#f7523f",
     "C++": "#f34b7d",
     "C": "#555555",
     "C#": "#178600",
     "Go": "#00ADD8",
-    "Rust": "#dea584",
-    "Ruby": "#701516",
-    "Swift": "#F05138",
-    "PowerShell": "#012456",
 }
 
+
+# API de GitHub
 
 def api(path):
     """Realiza una petición autenticada a la API de GitHub."""
     url = path if path.startswith("http") else f"https://api.github.com{path}"
 
-    req = urllib.request.Request(url, headers={
-        "Authorization": f"Bearer {TOKEN}",
-        "Accept": "application/vnd.github+json",
-        "User-Agent": "profile-metrics",
-    })
+    req = urllib.request.Request(
+        url,
+        headers={
+            "Authorization": f"Bearer {TOKEN}",
+            "Accept": "application/vnd.github+json",
+            "User-Agent": "profile-metrics",
+        },
+    )
 
     with urllib.request.urlopen(req) as response:
         return json.load(response)
 
 
 def paged(path):
-    """Recorre todas las páginas de una respuesta paginada."""
+    """Recorre todas las páginas de resultados de un endpoint."""
     page = 1
 
     while True:
@@ -107,8 +137,10 @@ def esc(value):
     )
 
 
+# Gráficos de actividad
+
 class Svg:
-    """Construye gráficos SVG con dimensiones y estilos comunes."""
+    """Construye gráficos SVG de commits."""
 
     def __init__(self):
         self.parts = []
@@ -118,12 +150,13 @@ class Svg:
         """Añade un título centrado."""
         self.parts.append(
             f'<text x="{W/2}" y="{self.y}" fill="{TITLE}" '
-            f'font-size="14" text-anchor="middle">{esc(text)}</text>'
+            f'font-size="14" text-anchor="middle">'
+            f'{esc(text)}</text>'
         )
         self.y += 26
 
     def text(self, x, y, value, size=10, anchor="middle"):
-        """Añade una etiqueta de texto."""
+        """Añade texto al gráfico."""
         self.parts.append(
             f'<text x="{x:.1f}" y="{y:.1f}" fill="{MUTED}" '
             f'font-size="{size}" text-anchor="{anchor}">'
@@ -131,7 +164,7 @@ class Svg:
         )
 
     def columns(self, values, labels, chart_h, bar_w=None):
-        """Dibuja columnas proporcionales a los valores recibidos."""
+        """Dibuja columnas para representar cantidades."""
         vmax = max(values) or 1
         cw = (W - 20) / len(values)
         bw = bar_w or cw - 8
@@ -147,48 +180,20 @@ class Svg:
                     f'width="{bw:.1f}" height="{max(bh, 2)}" '
                     f'rx="3" fill="{BAR}"/>'
                 )
+
                 self.text(cx, self.y + chart_h - bh - 3, value, 9)
 
             self.text(
                 cx,
                 self.y + chart_h + 12,
                 label,
-                9 if len(values) > 7 else 10
+                9 if len(values) > 7 else 10,
             )
 
         self.y += chart_h + 34
 
-    def bars(self, counter, limit=6):
-        """Dibuja barras horizontales con los valores más frecuentes."""
-        top = counter.most_common(limit)
-        total = sum(counter.values()) or 1
-
-        if not top:
-            self.text(W / 2, self.y + 10, "Sin datos", 11)
-            self.y += 20
-            return
-
-        for name, value in top:
-            pct = value / total
-
-            self.text(110, self.y + 9, name, 11, "end")
-
-            self.parts.append(
-                f'<rect x="120" y="{self.y}" width="300" '
-                f'height="10" rx="5" fill="{MUTED}" fill-opacity="0.2"/>'
-            )
-
-            self.parts.append(
-                f'<rect x="120" y="{self.y}" '
-                f'width="{max(300 * pct, 4):.1f}" '
-                f'height="10" rx="5" fill="{COLORS.get(name, BAR)}"/>'
-            )
-
-            self.text(430, self.y + 9, f"{pct:.0%}", 10, "start")
-            self.y += 18
-
     def save(self, name, footer=None):
-        """Guarda el contenido generado como un archivo SVG."""
+        """Guarda el gráfico generado como archivo SVG."""
         if footer:
             self.y += 6
             self.text(W / 2, self.y + 8, footer, 10)
@@ -199,28 +204,37 @@ class Svg:
         svg = (
             f'<svg xmlns="http://www.w3.org/2000/svg" '
             f'width="{W}" height="{height}" '
-            f'viewBox="0 0 {W} {height}" font-family="{FONT}">\n'
+            f'viewBox="0 0 {W} {height}" '
+            f'font-family="{FONT}">\n'
             + "\n".join(self.parts)
             + "\n</svg>\n"
         )
 
         os.makedirs(OUT_DIR, exist_ok=True)
 
-        with open(os.path.join(OUT_DIR, name), "w", encoding="utf-8") as file:
+        with open(
+            os.path.join(OUT_DIR, name),
+            "w",
+            encoding="utf-8",
+        ) as file:
             file.write(svg)
 
 
+# Gráfico de lenguajes
+
 def langs_card(counter, subtitle, name):
-    """Genera un gráfico de lenguajes con barra apilada y leyenda."""
-    blue = "#0366d6"
+    """Genera una barra de lenguajes con su distribución porcentual."""
     items = counter.most_common()
     total = sum(counter.values()) or 1
     rows = (len(items) + 1) // 2
 
     parts = [
-        f'<text x="{W/2}" y="24" fill="{blue}" '
-        f'font-size="14" text-anchor="middle">{esc(subtitle)}</text>',
-        '<clipPath id="bar"><rect x="8" y="34" width="464" height="8" rx="4"/></clipPath>'
+        f'<text x="{W/2}" y="24" fill="{TITLE}" '
+        f'font-size="14" text-anchor="middle">'
+        f'{esc(subtitle)}</text>',
+        '<clipPath id="bar">'
+        '<rect x="8" y="34" width="464" height="8" rx="4"/>'
+        '</clipPath>',
     ]
 
     x = 8
@@ -229,7 +243,8 @@ def langs_card(counter, subtitle, name):
         width = 464 * value / total
 
         parts.append(
-            f'<rect clip-path="url(#bar)" x="{x:.2f}" y="34" '
+            f'<rect clip-path="url(#bar)" '
+            f'x="{x:.2f}" y="34" '
             f'width="{width + 0.5:.2f}" height="8" '
             f'fill="{COLORS.get(lang, BAR)}"/>'
         )
@@ -247,13 +262,15 @@ def langs_card(counter, subtitle, name):
         )
 
         parts.append(
-            f'<text x="{bx + 22}" y="{y}" fill="{MUTED}" '
-            f'font-size="14">{esc(lang)}</text>'
+            f'<text x="{bx + 22}" y="{y}" '
+            f'fill="{MUTED}" font-size="14">'
+            f'{esc(lang)}</text>'
         )
 
         parts.append(
-            f'<text x="{bx + 226}" y="{y}" fill="{MUTED}" '
-            f'font-size="10" text-anchor="end">'
+            f'<text x="{bx + 226}" y="{y}" '
+            f'fill="{MUTED}" font-size="10" '
+            f'text-anchor="end">'
             f'{100 * value / total:.2f}%</text>'
         )
 
@@ -262,74 +279,26 @@ def langs_card(counter, subtitle, name):
     svg = (
         f'<svg xmlns="http://www.w3.org/2000/svg" '
         f'width="{W}" height="{height}" '
-        f'viewBox="0 0 {W} {height}" font-family="{FONT}">\n'
+        f'viewBox="0 0 {W} {height}" '
+        f'font-family="{FONT}">\n'
         + "\n".join(parts)
         + "\n</svg>\n"
     )
 
     os.makedirs(OUT_DIR, exist_ok=True)
 
-    with open(os.path.join(OUT_DIR, name), "w", encoding="utf-8") as file:
+    with open(
+        os.path.join(OUT_DIR, name),
+        "w",
+        encoding="utf-8",
+    ) as file:
         file.write(svg)
 
 
-def activity_card(issues, prs, name):
-    """Genera un gráfico comparativo de Issues y Pull Requests."""
-    values = [
-        ("Issues", issues, "#8957e5"),
-        ("Pull Requests", prs, "#238636"),
-    ]
-
-    maximum = max(issues, prs) or 1
-    parts = [
-        f'<text x="{W/2}" y="24" fill="{TITLE}" '
-        f'font-size="14" text-anchor="middle">'
-        f'Issues y Pull Requests (últimos {DAYS} días)</text>'
-    ]
-
-    for i, (label, value, color) in enumerate(values):
-        y = 65 + i * 55
-        width = 300 * value / maximum
-
-        parts.append(
-            f'<text x="110" y="{y + 5}" fill="{MUTED}" '
-            f'font-size="12" text-anchor="end">{label}</text>'
-        )
-
-        parts.append(
-            f'<rect x="120" y="{y - 8}" width="300" height="16" '
-            f'rx="8" fill="{MUTED}" fill-opacity="0.2"/>'
-        )
-
-        if value:
-            parts.append(
-                f'<rect x="120" y="{y - 8}" width="{width:.1f}" '
-                f'height="16" rx="8" fill="{color}"/>'
-            )
-
-        parts.append(
-            f'<text x="430" y="{y + 5}" fill="{MUTED}" '
-            f'font-size="12" text-anchor="start">{value}</text>'
-        )
-
-    height = 150
-
-    svg = (
-        f'<svg xmlns="http://www.w3.org/2000/svg" '
-        f'width="{W}" height="{height}" '
-        f'viewBox="0 0 {W} {height}" font-family="{FONT}">\n'
-        + "\n".join(parts)
-        + "\n</svg>\n"
-    )
-
-    os.makedirs(OUT_DIR, exist_ok=True)
-
-    with open(os.path.join(OUT_DIR, name), "w", encoding="utf-8") as file:
-        file.write(svg)
-
+# Repositorios y commits
 
 def own_repos():
-    """Obtiene los repositorios accesibles y excluye los forks."""
+    """Obtiene los repositorios propios y colaborativos que no son forks."""
     return [
         repo
         for repo in paged(
@@ -340,7 +309,7 @@ def own_repos():
 
 
 def recent_commits(repos):
-    """Obtiene los commits del usuario dentro del período seleccionado."""
+    """Obtiene los commits del usuario realizados durante el periodo."""
     since = (
         datetime.now(timezone.utc) - timedelta(days=DAYS)
     ).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -353,13 +322,16 @@ def recent_commits(repos):
 
         try:
             for commit in paged(
-                f"/repos/{repo['full_name']}/commits?author={USER}&since={since}"
+                f"/repos/{repo['full_name']}/commits"
+                f"?author={USER}&since={since}"
             ):
-                commits.append((
-                    repo["full_name"],
-                    commit["sha"],
-                    commit["commit"]["author"]["date"]
-                ))
+                commits.append(
+                    (
+                        repo["full_name"],
+                        commit["sha"],
+                        commit["commit"]["author"]["date"],
+                    )
+                )
 
         except urllib.error.HTTPError:
             continue
@@ -368,12 +340,15 @@ def recent_commits(repos):
 
 
 def recent_languages(commits):
-    """Calcula los lenguajes según los cambios de archivos en commits recientes."""
-    langs = Counter()
+    """Calcula los lenguajes según los cambios de commits recientes."""
+    languages = Counter()
 
-    recent = sorted(commits, key=lambda commit: commit[2], reverse=True)
+    for repo, sha, _ in sorted(
+        commits,
+        key=lambda commit: commit[2],
+        reverse=True,
+    )[:MAX_DETAILS]:
 
-    for repo, sha, _ in recent[:MAX_DETAILS]:
         try:
             files = api(f"/repos/{repo}/commits/{sha}").get("files", [])
 
@@ -381,55 +356,156 @@ def recent_languages(commits):
             continue
 
         for file in files:
-            filename = file["filename"]
-
-            ext = (
-                filename.rsplit(".", 1)[-1].lower()
-                if "." in filename
-                else ""
-            )
+            name = file["filename"]
+            ext = name.rsplit(".", 1)[-1].lower() if "." in name else ""
 
             if ext in EXT:
-                langs[EXT[ext]] += file.get("changes", 0) or 1
+                languages[EXT[ext]] += file.get("changes", 0) or 1
 
-    return langs
+    return languages
 
 
-def recent_activity(repos):
-    """Cuenta Issues y Pull Requests creados durante el período."""
-    since = (
-        datetime.now(timezone.utc) - timedelta(days=DAYS)
-    ).strftime("%Y-%m-%dT%H:%M:%SZ")
+# Issues y Pull Requests
 
-    issues = 0
-    prs = 0
+def activity_counts(repos):
+    """Cuenta Issues y PR históricos creados por el usuario."""
+    issues = Counter({"open": 0, "closed": 0})
+    pulls = Counter({"open": 0, "merged": 0, "closed": 0})
 
     for repo in repos:
+        name = repo["full_name"]
+
         try:
-            path = (
-                f"/repos/{repo['full_name']}/issues"
-                f"?state=all&since={since}"
-            )
-
-            for item in paged(path):
-                created = item.get("created_at", "")
-
-                if created < since:
+            for item in paged(
+                f"/repos/{name}/issues?state=all&creator={USER}"
+            ):
+                if item.get("pull_request"):
                     continue
 
-                if "pull_request" in item:
-                    prs += 1
-                else:
-                    issues += 1
+                state = item.get("state")
+
+                if state in issues:
+                    issues[state] += 1
 
         except urllib.error.HTTPError:
-            continue
+            pass
 
-    return issues, prs
+        try:
+            for item in paged(
+                f"/repos/{name}/pulls?state=all"
+            ):
+                author = item.get("user") or {}
 
+                if author.get("login", "").lower() != USER.lower():
+                    continue
+
+                if item.get("merged_at"):
+                    pulls["merged"] += 1
+
+                elif item.get("state") == "open":
+                    pulls["open"] += 1
+
+                else:
+                    pulls["closed"] += 1
+
+        except urllib.error.HTTPError:
+            pass
+
+    return issues, pulls
+
+
+def activity_card(counts, title, filename, labels, colors):
+    """Genera una tarjeta SVG con el total y la distribución por estado."""
+    total = sum(counts.values())
+    width = 440
+    x = 20
+    y = 76
+    height = 14
+
+    parts = [
+        f'<text x="{W/2}" y="25" fill="{TITLE}" '
+        f'font-size="14" text-anchor="middle">'
+        f'{esc(title)}</text>',
+
+        f'<text x="{W/2}" y="57" fill="{MUTED}" '
+        f'font-size="24" text-anchor="middle" '
+        f'font-weight="600">{total}</text>',
+
+        f'<text x="{W/2}" y="68" fill="{MUTED}" '
+        f'font-size="9" text-anchor="middle">'
+        f'Total histórico</text>',
+
+        f'<clipPath id="bar">'
+        f'<rect x="{x}" y="{y}" width="{width}" '
+        f'height="{height}" rx="7"/></clipPath>',
+    ]
+
+    current_x = x
+
+    if total:
+        for status, value in counts.items():
+            segment_width = width * value / total
+
+            if value:
+                parts.append(
+                    f'<rect clip-path="url(#bar)" '
+                    f'x="{current_x:.2f}" y="{y}" '
+                    f'width="{segment_width + 0.5:.2f}" '
+                    f'height="{height}" '
+                    f'fill="{colors[status]}"/>'
+                )
+
+            current_x += segment_width
+
+    for i, (status, value) in enumerate(counts.items()):
+        col = i % 2
+        row = i // 2
+        lx = 95 + col * 220
+        ly = 119 + row * 22
+
+        parts.append(
+            f'<circle cx="{lx}" cy="{ly - 4}" '
+            f'r="4" fill="{colors[status]}"/>'
+        )
+
+        parts.append(
+            f'<text x="{lx + 12}" y="{ly}" '
+            f'fill="{MUTED}" font-size="11">'
+            f'{esc(labels[status])}</text>'
+        )
+
+        parts.append(
+            f'<text x="{lx + 105}" y="{ly}" '
+            f'fill="{MUTED}" font-size="11" '
+            f'text-anchor="end">{value}</text>'
+        )
+
+    rows = (len(counts) + 1) // 2
+    svg_height = 105 + rows * 22
+
+    svg = (
+        f'<svg xmlns="http://www.w3.org/2000/svg" '
+        f'width="{W}" height="{svg_height}" '
+        f'viewBox="0 0 {W} {svg_height}" '
+        f'font-family="{FONT}">\n'
+        + "\n".join(parts)
+        + "\n</svg>\n"
+    )
+
+    os.makedirs(OUT_DIR, exist_ok=True)
+
+    with open(
+        os.path.join(OUT_DIR, filename),
+        "w",
+        encoding="utf-8",
+    ) as file:
+        file.write(svg)
+
+
+# Ejecución principal
 
 def main():
-    """Recopila la actividad y genera los tres gráficos."""
+    """Obtiene los datos y genera todos los gráficos."""
     repos = own_repos()
     commits = recent_commits(repos)
 
@@ -444,48 +520,79 @@ def main():
         hours[timestamp.hour] += 1
         days[timestamp.weekday()] += 1
 
-    # Actividad por hora y día.
+    # Commits por hora y día.
+
     chart = Svg()
 
-    chart.heading(f"Commits por hora del día (últimos {DAYS} días)")
+    chart.heading(
+        f"Commits por hora del día (últimos {DAYS} días)"
+    )
+
     chart.columns(
         [hours[hour] for hour in range(24)],
         [f"{hour:02d}" for hour in range(24)],
-        60
+        60,
     )
 
     chart.heading("Commits por día de la semana")
+
     chart.columns(
         [days[day] for day in range(7)],
         ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"],
         50,
-        bar_w=20
+        bar_w=20,
     )
 
     chart.y -= 14
     chart.save("habits.svg", f"{len(commits)} commits")
 
-    # Tecnologías de commits recientes.
-    langs = recent_languages(commits)
+    # Lenguajes en commits recientes.
 
     langs_card(
-        langs,
+        recent_languages(commits),
         "Lenguajes en commits recientes",
-        "recent-langs.svg"
+        "recent-langs.svg",
     )
 
-    # Issues y Pull Requests.
-    issues, prs = recent_activity(repos)
+    # Issues y Pull Requests históricos.
+
+    issues, pulls = activity_counts(repos)
 
     activity_card(
         issues,
-        prs,
-        "activity.svg"
+        "Issues",
+        "issues.svg",
+        {
+            "open": "Abiertos",
+            "closed": "Cerrados",
+        },
+        {
+            "open": "#238636",
+            "closed": "#8957e5",
+        },
+    )
+
+    activity_card(
+        pulls,
+        "Pull Requests",
+        "pull-requests.svg",
+        {
+            "open": "Abiertos",
+            "merged": "Integrados",
+            "closed": "Cerrados",
+        },
+        {
+            "open": "#238636",
+            "merged": "#8957e5",
+            "closed": "#d29922",
+        },
     )
 
     print(
-        f"{len(repos)} repos, {len(commits)} commits, "
-        f"{issues} issues y {prs} PR"
+        f"{len(repos)} repositorios, "
+        f"{len(commits)} commits, "
+        f"{sum(issues.values())} Issues, "
+        f"{sum(pulls.values())} Pull Requests"
     )
 
 
