@@ -62,6 +62,9 @@ Trabajo en todo el ciclo de vida del software, desde la idea hasta producción.
 ![PHP][php]
 ![Laravel][laravel]
 ![Python][python]
+![C][c]
+![C++][cpp]
+![Java][java]
 ![Dart][dart]
 ![Flutter][flutter]
 ![MySQL][mysql]
@@ -126,6 +129,9 @@ Trabajo en todo el ciclo de vida del software, desde la idea hasta producción.
 [php]: https://img.shields.io/badge/PHP-242938?style=flat-square&logo=php&logoColor=8892BF
 [laravel]: https://img.shields.io/badge/Laravel-242938?style=flat-square&logo=laravel&logoColor=FF2D20
 [python]: https://img.shields.io/badge/Python-242938?style=flat-square&logo=python&logoColor=4B8BBE
+[c]: https://img.shields.io/badge/C-242938?style=flat-square&logo=c&logoColor=A8B9CC
+[cpp]: https://img.shields.io/badge/C%2B%2B-242938?style=flat-square&logo=cplusplus&logoColor=00599C
+[java]: https://img.shields.io/badge/Java-242938?style=flat-square&logo=openjdk&logoColor=F89820
 [dart]: https://img.shields.io/badge/Dart-242938?style=flat-square&logo=dart&logoColor=0175C2
 [flutter]: https://img.shields.io/badge/Flutter-242938?style=flat-square&logo=flutter&logoColor=47C5FB
 [mysql]: https://img.shields.io/badge/MySQL-242938?style=flat-square&logo=mysql&logoColor=00A3E0
