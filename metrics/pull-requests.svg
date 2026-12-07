@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="149" viewBox="0 0 480 149" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">
 <text x="240.0" y="25" fill="#58a6ff" font-size="14" text-anchor="middle">Pull Requests</text>
-<text x="240.0" y="57" fill="#8b949e" font-size="24" text-anchor="middle" font-weight="600">27</text>
+<text x="240.0" y="57" fill="#8b949e" font-size="24" text-anchor="middle" font-weight="600">31</text>
 <text x="240.0" y="68" fill="#8b949e" font-size="9" text-anchor="middle">Total histórico</text>
 <clipPath id="bar"><rect x="20" y="76" width="440" height="14" rx="7"/></clipPath>
 <rect clip-path="url(#bar)" x="20.00" y="76" width="440.50" height="14" fill="#8957e5"/>
@@ -9,7 +9,7 @@
 <text x="200" y="119" fill="#8b949e" font-size="11" text-anchor="end">0</text>
 <circle cx="315" cy="115" r="4" fill="#8957e5"/>
 <text x="327" y="119" fill="#8b949e" font-size="11">Integrados</text>
-<text x="420" y="119" fill="#8b949e" font-size="11" text-anchor="end">27</text>
+<text x="420" y="119" fill="#8b949e" font-size="11" text-anchor="end">31</text>
 <circle cx="95" cy="137" r="4" fill="#d29922"/>
 <text x="107" y="141" fill="#8b949e" font-size="11">Cerrados</text>
 <text x="200" y="141" fill="#8b949e" font-size="11" text-anchor="end">0</text>
