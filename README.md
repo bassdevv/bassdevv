@@ -88,14 +88,22 @@ Trabajo en todo el ciclo de vida del software, desde la idea hasta producción.
 ## Actividad
 
 <p align="center">
-  <img src="metrics/habits.svg" width="380" align="top" alt="Commits por hora y por día de la semana" />
+  <img src="metrics/habits.svg" width="380" align="top" alt="Commits por día (últimos 30 días)" />
   <img src="metrics/isocalendar.svg" width="380" align="top" alt="Calendario de contribuciones 3D" />
+</p>
+
+<p align="center">
+  <img src="metrics/active-repos.svg" width="380" align="top" alt="Repositorios públicos más activos" />
 </p>
 
 <p align="center">
   <img src="metrics/issues.svg" width="380" align="top" alt="Issues Histórico" />
   <img src="metrics/pull-requests.svg" width="380" align="top" alt="Pull Requests Histórico" />
 </p>
+
+<!-- UPDATED:START -->
+<p align="right"><sub><i>Actualizado el 13 dic 2026 a las 13:40 GMT-3 (Santiago, Chile)</i></sub></p>
+<!-- UPDATED:END -->
 
 <!-- SOCIAL LINKS -->
 [linkedin-url]: https://www.linkedin.com/in/bperezg

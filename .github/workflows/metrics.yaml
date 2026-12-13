@@ -3,7 +3,8 @@ name: Metrics
 
 on:
   schedule:
-    - cron: "0 6 * * *"
+    # Cada 3 horas: GitHub suele retrasar los cron varias horas.
+    - cron: "0 */3 * * *"
   workflow_dispatch:
 
 permissions:
@@ -24,16 +25,6 @@ jobs:
           TZ_NAME: America/Santiago
         run: python3 .github/scripts/habits.py
 
-      - name: Calendario 3D
-        uses: lowlighter/metrics@latest
-        with:
-          token: ${{ secrets.METRICS_TOKEN }}
-          filename: metrics.isocalendar.svg
-          output_action: none
-          base: ""
-          plugin_isocalendar: yes
-          plugin_isocalendar_duration: full-year
-
       - name: Lenguajes más usados
         uses: lowlighter/metrics@latest
         with:
@@ -51,18 +42,11 @@ jobs:
 
       - name: Traducir al español
         run: |
-          for f in isocalendar languages; do
+          for f in languages; do
             src="/metrics_renders/metrics.$f.svg"
             [ -f "$src" ] || continue
 
             sed -E \
-              -e 's/Contributions calendar/Calendario de contribuciones/' \
-              -e 's/Commits streaks/Rachas de commits/' \
-              -e 's/Current streak ([0-9]+) days?/Racha actual: \1 días/' \
-              -e 's/Best streak ([0-9]+) days?/Mejor racha: \1 días/' \
-              -e 's/Commits per day/Commits por día/' \
-              -e 's/Highest in a day at/Máximo en un día:/' \
-              -e 's/Average per day at/Promedio diario:/' \
               -e 's/Most used languages/Lenguajes más usados/' \
               -e 's/([0-9]+) Languages?/\1 lenguajes/' \
               "$src" > "metrics/$f.svg"
@@ -82,7 +66,15 @@ jobs:
 
           git add metrics
 
-          git diff --cached --quiet || \
-            git commit -m "chore: actualizar gráficos de métricas"
+          # Sin cambios en los gráficos: no se actualiza la nota ni se
+          # hace commit.
+          if git diff --cached --quiet; then
+            echo "Sin cambios en los gráficos."
+            exit 0
+          fi
 
+          python3 .github/scripts/postprocess.py README.md
+          git add README.md
+
+          git commit -m "chore: actualizar gráficos de métricas"
           git push
