@@ -102,7 +102,7 @@ Trabajo en todo el ciclo de vida del software, desde la idea hasta producción.
 </p>
 
 <!-- UPDATED:START -->
-<p align="right"><sub><i>Actualizado el 18 dic 2026 a las 06:06 GMT-3 (Santiago, Chile)</i></sub></p>
+<p align="right"><sub><i>Actualizado el 19 dic 2026 a las 00:40 GMT-3 (Santiago, Chile)</i></sub></p>
 <!-- UPDATED:END -->
 
 <!-- SOCIAL LINKS -->
