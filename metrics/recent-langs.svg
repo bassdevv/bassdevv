@@ -1,28 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="121" viewBox="0 0 480 121" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">
 <text x="240.0" y="24" fill="#58a6ff" font-size="14" text-anchor="middle">Lenguajes en commits recientes</text>
 <clipPath id="bar"><rect x="8" y="34" width="464" height="8" rx="4"/></clipPath>
-<rect clip-path="url(#bar)" x="8.00" y="34" width="151.11" height="8" fill="#663399"/>
-<rect clip-path="url(#bar)" x="158.61" y="34" width="120.87" height="8" fill="#3178c6"/>
-<rect clip-path="url(#bar)" x="278.98" y="34" width="68.38" height="8" fill="#f1e05a"/>
-<rect clip-path="url(#bar)" x="346.87" y="34" width="55.16" height="8" fill="#4F5D95"/>
-<rect clip-path="url(#bar)" x="401.52" y="34" width="54.90" height="8" fill="#3572A5"/>
-<rect clip-path="url(#bar)" x="455.92" y="34" width="16.58" height="8" fill="#e34c26"/>
+<rect clip-path="url(#bar)" x="8.00" y="34" width="160.00" height="8" fill="#663399"/>
+<rect clip-path="url(#bar)" x="167.50" y="34" width="130.15" height="8" fill="#3178c6"/>
+<rect clip-path="url(#bar)" x="297.15" y="34" width="66.86" height="8" fill="#f1e05a"/>
+<rect clip-path="url(#bar)" x="363.51" y="34" width="59.04" height="8" fill="#3572A5"/>
+<rect clip-path="url(#bar)" x="422.05" y="34" width="33.13" height="8" fill="#4F5D95"/>
+<rect clip-path="url(#bar)" x="454.68" y="34" width="17.82" height="8" fill="#e34c26"/>
 <circle cx="16" cy="58" r="4" fill="#663399"/>
 <text x="30" y="62" fill="#8b949e" font-size="14">CSS</text>
-<text x="234" y="62" fill="#8b949e" font-size="10" text-anchor="end">32.46%</text>
+<text x="234" y="62" fill="#8b949e" font-size="10" text-anchor="end">34.38%</text>
 <circle cx="16" cy="79" r="4" fill="#3178c6"/>
 <text x="30" y="83" fill="#8b949e" font-size="14">TypeScript</text>
-<text x="234" y="83" fill="#8b949e" font-size="10" text-anchor="end">25.94%</text>
+<text x="234" y="83" fill="#8b949e" font-size="10" text-anchor="end">27.94%</text>
 <circle cx="16" cy="100" r="4" fill="#f1e05a"/>
 <text x="30" y="104" fill="#8b949e" font-size="14">JavaScript</text>
-<text x="234" y="104" fill="#8b949e" font-size="10" text-anchor="end">14.63%</text>
-<circle cx="252" cy="58" r="4" fill="#4F5D95"/>
-<text x="266" y="62" fill="#8b949e" font-size="14">PHP</text>
-<text x="470" y="62" fill="#8b949e" font-size="10" text-anchor="end">11.78%</text>
-<circle cx="252" cy="79" r="4" fill="#3572A5"/>
-<text x="266" y="83" fill="#8b949e" font-size="14">Python</text>
-<text x="470" y="83" fill="#8b949e" font-size="10" text-anchor="end">11.72%</text>
+<text x="234" y="104" fill="#8b949e" font-size="10" text-anchor="end">14.30%</text>
+<circle cx="252" cy="58" r="4" fill="#3572A5"/>
+<text x="266" y="62" fill="#8b949e" font-size="14">Python</text>
+<text x="470" y="62" fill="#8b949e" font-size="10" text-anchor="end">12.62%</text>
+<circle cx="252" cy="79" r="4" fill="#4F5D95"/>
+<text x="266" y="83" fill="#8b949e" font-size="14">PHP</text>
+<text x="470" y="83" fill="#8b949e" font-size="10" text-anchor="end">7.03%</text>
 <circle cx="252" cy="100" r="4" fill="#e34c26"/>
 <text x="266" y="104" fill="#8b949e" font-size="14">HTML</text>
-<text x="470" y="104" fill="#8b949e" font-size="10" text-anchor="end">3.47%</text>
+<text x="470" y="104" fill="#8b949e" font-size="10" text-anchor="end">3.73%</text>
 </svg>
